@@ -23,7 +23,7 @@ urlpatterns = [
     
     # Role-specific dashboards
     path('collector/', views.collector_dashboard_view, name='collector_dashboard'),
-    path('admin/', views.admin_dashboard_view, name='admin_dashboard'),
+    path('admin-dashboard/', views.admin_dashboard_view, name='admin_dashboard'),
     path('citizen/', views.citizen_dashboard_view, name='citizen_dashboard'),
     
     # Other views

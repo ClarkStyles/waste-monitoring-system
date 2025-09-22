@@ -4,10 +4,32 @@ from django.http import JsonResponse, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 from django.conf import settings
+from datetime import datetime, date
 import json
 import os
 
 from .auth_utils import authenticate_user, register_user, logout_user
+
+
+def _to_jsonable(obj):
+    """Recursively convert objects (incl. datetimes) into JSON-serializable structures."""
+    if obj is None or isinstance(obj, (str, int, float, bool)):
+        return obj
+    if isinstance(obj, (datetime, date)):
+        return obj.isoformat()
+    if isinstance(obj, dict):
+        return {k: _to_jsonable(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple, set)):
+        return [_to_jsonable(v) for v in obj]
+    # Fallback: try object's __dict__ or string representation
+    if hasattr(obj, '__dict__'):
+        return _to_jsonable(obj.__dict__)
+    return str(obj)
+
+
+def serialize_supabase_user(user_obj):
+    """Produce a safe dict for session storage from the Supabase user object."""
+    return _to_jsonable(user_obj)
 
 def login_view(request):
     """Handle user login using static_login.html"""
@@ -28,8 +50,8 @@ def login_view(request):
             return render(request, 'auth/static_login.html')
         
         if auth_data:
-            # Store user data in session
-            request.session['supabase_user'] = auth_data['user'].__dict__ if hasattr(auth_data['user'], '__dict__') else auth_data['user']
+            # Store user data in session (ensure JSON-serializable)
+            request.session['supabase_user'] = serialize_supabase_user(auth_data['user'])
             request.session['supabase_token'] = auth_data['access_token']
             
             messages.success(request, 'Successfully logged in!')
@@ -203,8 +225,8 @@ def ajax_login(request):
             return JsonResponse({'success': False, 'error': error})
         
         if auth_data:
-            # Store user data in session
-            request.session['supabase_user'] = auth_data['user'].__dict__ if hasattr(auth_data['user'], '__dict__') else auth_data['user']
+            # Store user data in session (ensure JSON-serializable)
+            request.session['supabase_user'] = serialize_supabase_user(auth_data['user'])
             request.session['supabase_token'] = auth_data['access_token']
             
             user_metadata = auth_data['user'].user_metadata if hasattr(auth_data['user'], 'user_metadata') else {}
