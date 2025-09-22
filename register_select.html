@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - Select Your Role</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="static/css/style.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .selection-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .selection-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 1200px;
+            width: 100%;
+            padding: 60px 40px;
+        }
+        
+        .role-option {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            margin: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+        
+        .role-option:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .admin-option:hover {
+            border-color: #dc3545;
+            background: linear-gradient(135deg, #fff 0%, #ffe6e8 100%);
+        }
+        
+        .collector-option:hover {
+            border-color: #ffc107;
+            background: linear-gradient(135deg, #fff 0%, #fff9e6 100%);
+        }
+        
+        .citizen-option:hover {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #fff 0%, #e8f5e8 100%);
+        }
+        
+        .role-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-option .role-icon { color: #dc3545; }
+        .collector-option .role-icon { color: #ffc107; }
+        .citizen-option .role-icon { color: #28a745; }
+        
+        .role-option:hover .role-icon {
+            transform: scale(1.1);
+        }
+        
+        .role-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .role-description {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .role-features {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        
+        .role-features li {
+            padding: 5px 0;
+            color: #495057;
+        }
+        
+        .role-features li i {
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .admin-option .role-features li i { color: #dc3545; }
+        .collector-option .role-features li i { color: #ffc107; }
+        .citizen-option .role-features li i { color: #28a745; }
+        
+        .btn-select {
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+            color: white;
+        }
+        
+        .btn-collector {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: white;
+        }
+        
+        .btn-citizen {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .btn-select:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .header-section h1 {
+            color: #28a745;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .requirement-notice {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="selection-container">
+        <div class="selection-card">
+            <!-- Header Section -->
+            <div class="header-section">
+                <h1>
+                    <i class="fas fa-recycle me-3"></i>
+                    Join Waste Monitoring System
+                </h1>
+                <p class="lead text-muted">Choose your role to create the appropriate account</p>
+            </div>
+            
+            <!-- Important Notice -->
+            <div class="requirement-notice">
+                <h6><i class="fas fa-info-circle me-2 text-warning"></i>Registration Requirements</h6>
+                <p class="mb-0">Different roles have different registration processes and approval requirements. Please select the role that best describes your intended use of the system.</p>
+            </div>
+            
+            <!-- Role Selection -->
+            <div class="row g-0">
+                <!-- Administrator Option -->
+                <div class="col-lg-4">
+                    <div class="role-option admin-option text-center" onclick="selectRole('admin')">
+                        <i class="fas fa-user-shield role-icon"></i>
+                        <h3 class="role-title">Administrator</h3>
+                        <p class="role-description">
+                            For municipal officials, system managers, and authorized personnel who need full system access.
+                        </p>
+                        
+                        <ul class="role-features">
+                            <li><i class="fas fa-users-cog"></i>Manage all users and roles</li>
+                            <li><i class="fas fa-chart-bar"></i>Access system analytics</li>
+                            <li><i class="fas fa-database"></i>Database management</li>
+                            <li><i class="fas fa-cogs"></i>System configuration</li>
+                            <li><i class="fas fa-shield-alt"></i>Security settings</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <button class="btn btn-select btn-admin">
+                                <i class="fas fa-user-shield me-2"></i>
+                                Register as Administrator
+                            </button>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>
+                                Requires approval (24-48 hours)
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Waste Collector Option -->
+                <div class="col-lg-4">
+                    <div class="role-option collector-option text-center" onclick="selectRole('collector')">
+                        <i class="fas fa-truck role-icon"></i>
+                        <h3 class="role-title">Waste Collector</h3>
+                        <p class="role-description">
+                            For individuals seeking employment as waste collectors or existing collection staff.
+                        </p>
+                        
+                        <ul class="role-features">
+                            <li><i class="fas fa-route"></i>Manage collection routes</li>
+                            <li><i class="fas fa-clipboard-check"></i>Update collection status</li>
+                            <li><i class="fas fa-camera"></i>Upload collection photos</li>
+                            <li><i class="fas fa-chart-line"></i>Track performance</li>
+                            <li><i class="fas fa-mobile-alt"></i>Mobile app access</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <button class="btn btn-select btn-collector">
+                                <i class="fas fa-truck me-2"></i>
+                                Apply as Collector
+                            </button>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-briefcase me-1"></i>
+                                Employment application process
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Citizen Option -->
+                <div class="col-lg-4">
+                    <div class="role-option citizen-option text-center" onclick="selectRole('citizen')">
+                        <i class="fas fa-users role-icon"></i>
+                        <h3 class="role-title">Citizen/Household</h3>
+                        <p class="role-description">
+                            For residents, households, and citizens who want to participate in waste monitoring.
+                        </p>
+                        
+                        <ul class="role-features">
+                            <li><i class="fas fa-home"></i>Household registration</li>
+                            <li><i class="fas fa-exclamation-triangle"></i>Report waste issues</li>
+                            <li><i class="fas fa-eye"></i>Track report status</li>
+                            <li><i class="fas fa-calendar"></i>Collection schedule</li>
+                            <li><i class="fas fa-medal"></i>Compliance tracking</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <button class="btn btn-select btn-citizen">
+                                <i class="fas fa-users me-2"></i>
+                                Register Household
+                            </button>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle me-1"></i>
+                                Instant activation
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Information -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="text-center">
+                        <h5 class="text-success mb-3">
+                            <i class="fas fa-leaf me-2"></i>
+                            Swachh Bharat Mission Urban 2.0
+                        </h5>
+                        <p class="text-muted">
+                            Join the national initiative for clean and sustainable waste management. 
+                            Every role contributes to building a cleaner, healthier India.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Back to Login -->
+            <div class="text-center mt-4">
+                <p class="mb-0">
+                    Already have an account? 
+                    <a href="static_login.html" class="text-decoration-none fw-bold text-success">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login here
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function selectRole(role) {
+            // Add visual feedback
+            const option = document.querySelector(`.${role}-option`);
+            option.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                option.style.transform = '';
+                
+                // Redirect to appropriate registration page
+                switch(role) {
+                    case 'admin':
+                        window.location.href = 'admin_register.html';
+                        break;
+                    case 'collector':
+                        window.location.href = 'collector_register.html';
+                        break;
+                    case 'citizen':
+                        window.location.href = 'register.html'; // Your existing citizen registration
+                        break;
+                }
+            }, 150);
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const roleOptions = document.querySelectorAll('.role-option');
+            
+            roleOptions.forEach(option => {
+                option.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                option.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

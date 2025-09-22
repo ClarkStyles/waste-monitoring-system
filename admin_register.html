@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Registration - Waste Monitoring System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="static/css/style.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .register-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .register-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+        }
+        
+        .admin-info {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+            color: white;
+            padding: 40px;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3);
+            color: white;
+        }
+        
+        .security-notice {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .admin-features li {
+            padding: 8px 0;
+            color: white;
+        }
+        
+        .admin-features li i {
+            margin-right: 15px;
+            color: #ffd700;
+            width: 20px;
+        }
+        
+        .verification-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <div class="row g-0">
+                <!-- Admin Info Panel -->
+                <div class="col-lg-4">
+                    <div class="admin-info h-100">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-shield fa-4x mb-3"></i>
+                            <h2>Administrator</h2>
+                            <p class="mb-0">System Management Registration</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5><i class="fas fa-crown me-2"></i>Admin Privileges</h5>
+                            <ul class="admin-features">
+                                <li><i class="fas fa-users-cog"></i>Manage all users and roles</li>
+                                <li><i class="fas fa-chart-bar"></i>Access system analytics</li>
+                                <li><i class="fas fa-database"></i>Database management</li>
+                                <li><i class="fas fa-cogs"></i>System configuration</li>
+                                <li><i class="fas fa-shield-alt"></i>Security settings</li>
+                                <li><i class="fas fa-file-alt"></i>Generate reports</li>
+                                <li><i class="fas fa-bell"></i>System notifications</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Important:</strong> Administrator accounts require approval and verification before activation.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Registration Form Panel -->
+                <div class="col-lg-8">
+                    <div class="p-5">
+                        <div class="text-center mb-4">
+                            <h1 class="text-danger">
+                                <i class="fas fa-user-plus me-2"></i>
+                                Administrator Registration
+                            </h1>
+                            <p class="text-muted">Create your system administrator account</p>
+                        </div>
+                        
+                        <!-- Security Notice -->
+                        <div class="security-notice">
+                            <h6><i class="fas fa-shield-alt me-2 text-warning"></i>Security Notice</h6>
+                            <p class="mb-0">Administrator registration requires additional verification. Your account will be reviewed and approved by the system owner before activation.</p>
+                        </div>
+                        
+                        <form id="adminRegistrationForm">
+                            <div class="row g-3">
+                                <!-- Personal Information -->
+                                <div class="col-12">
+                                    <h5 class="text-danger mb-3"><i class="fas fa-user me-2"></i>Personal Information</h5>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">
+                                        <i class="fas fa-user me-2"></i>First Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">
+                                        <i class="fas fa-user me-2"></i>Last Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="email" class="form-label">
+                                        <i class="fas fa-envelope me-2"></i>Official Email Address <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="email" class="form-control" id="email" name="email" 
+                                           placeholder="admin@organization.com" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">
+                                        <i class="fas fa-phone me-2"></i>Phone Number <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" 
+                                           placeholder="+91-XXXXXXXXXX" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="alternatePhone" class="form-label">
+                                        <i class="fas fa-phone-alt me-2"></i>Alternate Phone
+                                    </label>
+                                    <input type="tel" class="form-control" id="alternatePhone" name="alternatePhone">
+                                </div>
+                                
+                                <!-- Organization Information -->
+                                <div class="col-12 mt-4">
+                                    <h5 class="text-danger mb-3"><i class="fas fa-building me-2"></i>Organization Information</h5>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="organization" class="form-label">
+                                        <i class="fas fa-building me-2"></i>Organization Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="organization" name="organization" 
+                                           placeholder="Municipal Corporation / NGO" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="designation" class="form-label">
+                                        <i class="fas fa-id-badge me-2"></i>Designation <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="designation" name="designation" 
+                                           placeholder="Commissioner / Director" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="department" class="form-label">
+                                        <i class="fas fa-sitemap me-2"></i>Department
+                                    </label>
+                                    <input type="text" class="form-control" id="department" name="department" 
+                                           placeholder="Waste Management / Environment">
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="employeeId" class="form-label">
+                                        <i class="fas fa-id-card me-2"></i>Employee ID
+                                    </label>
+                                    <input type="text" class="form-control" id="employeeId" name="employeeId">
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="officeAddress" class="form-label">
+                                        <i class="fas fa-map-marker-alt me-2"></i>Office Address <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control" id="officeAddress" name="officeAddress" rows="2" required></textarea>
+                                </div>
+                                
+                                <!-- Security Information -->
+                                <div class="col-12 mt-4">
+                                    <h5 class="text-danger mb-3"><i class="fas fa-lock me-2"></i>Security Information</h5>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="password" class="form-label">
+                                        <i class="fas fa-lock me-2"></i>Password <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="password" class="form-control" id="password" name="password" 
+                                           minlength="8" required>
+                                    <small class="text-muted">Minimum 8 characters with uppercase, lowercase, number and special character</small>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="confirmPassword" class="form-label">
+                                        <i class="fas fa-lock me-2"></i>Confirm Password <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                                </div>
+                                
+                                <!-- Authorization -->
+                                <div class="col-12 mt-4">
+                                    <h5 class="text-danger mb-3"><i class="fas fa-certificate me-2"></i>Authorization</h5>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="authorizationCode" class="form-label">
+                                        <i class="fas fa-key me-2"></i>Authorization Code <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="authorizationCode" name="authorizationCode" 
+                                           placeholder="Provided by system owner" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="referenceContact" class="form-label">
+                                        <i class="fas fa-user-tie me-2"></i>Reference Contact
+                                    </label>
+                                    <input type="text" class="form-control" id="referenceContact" name="referenceContact" 
+                                           placeholder="Senior official contact">
+                                </div>
+                                
+                                <!-- Terms and Conditions -->
+                                <div class="col-12 mt-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                        <label class="form-check-label" for="agreeTerms">
+                                            I agree to the <strong>Administrator Terms of Service</strong> and acknowledge that I will:
+                                            <ul class="mt-2">
+                                                <li>Use administrative privileges responsibly</li>
+                                                <li>Maintain system security and data confidentiality</li>
+                                                <li>Follow organizational policies and procedures</li>
+                                                <li>Report any security incidents immediately</li>
+                                            </ul>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-register w-100">
+                                        <i class="fas fa-user-shield me-2"></i>
+                                        Register as Administrator
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <!-- Verification Info -->
+                        <div class="verification-box text-center">
+                            <h6><i class="fas fa-clock me-2 text-success"></i>What happens next?</h6>
+                            <p class="mb-0">Your application will be reviewed within <strong>24-48 hours</strong>. You'll receive an email notification once your account is approved and activated.</p>
+                        </div>
+                        
+                        <!-- Back to Login -->
+                        <div class="text-center mt-4">
+                            <p class="mb-0">
+                                Already have an account? 
+                                <a href="static_login.html" class="text-decoration-none fw-bold" style="color: #dc3545;">
+                                    <i class="fas fa-sign-in-alt me-1"></i>Login here
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Form validation and submission
+        document.getElementById('adminRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Password validation
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // Password strength validation
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            if (!passwordRegex.test(password)) {
+                alert('Password must contain at least 8 characters with uppercase, lowercase, number and special character!');
+                return;
+            }
+            
+            // Authorization code validation (basic check)
+            const authCode = document.getElementById('authorizationCode').value;
+            if (authCode.length < 8) {
+                alert('Please enter a valid authorization code!');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.btn-register');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting Application...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                alert('Administrator registration submitted successfully!\\n\\nYour application is under review. You will receive an email notification within 24-48 hours once your account is approved.');
+                
+                // Optionally redirect to login page
+                // window.location.href = 'static_login.html';
+            }, 3000);
+        });
+        
+        // Real-time password confirmation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                this.setCustomValidity('Passwords do not match');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+        
+        // Phone number formatting
+        document.getElementById('phone').addEventListener('input', function() {
+            let value = this.value.replace(/\D/g, '');
+            if (value.length >= 10) {
+                value = value.substring(0, 10);
+                this.value = `+91-${value}`;
+            }
+        });
+    </script>
+</body>
+</html>
