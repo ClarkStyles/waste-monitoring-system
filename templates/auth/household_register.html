@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Citizen Registration - Waste Monitoring System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-recycle me-2"></i>
+                Waste Monitor
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-dashboard me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="household_register.html">
+                            <i class="fas fa-user-plus me-1"></i>Register
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="collector.html">
+                            <i class="fas fa-truck me-1"></i>Collection
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reports.html">
+                            <i class="fas fa-chart-bar me-1"></i>Reports
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-success text-white text-center py-4">
+                        <h2 class="card-title mb-0">
+                            <i class="fas fa-user-plus me-3"></i>
+                            Citizen Registration
+                        </h2>
+                        <p class="mb-0 mt-2 opacity-75">Join the Swachh Bharat Mission</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="registrationForm">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="householdName" class="form-label">
+                                        <i class="fas fa-home me-2"></i>Household Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="householdName" name="householdName" 
+                                           placeholder="e.g., Sharma Family" required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="address" class="form-label">
+                                        <i class="fas fa-map-marker-alt me-2"></i>Complete Address <span class="text-danger">*</span>
+                                    </label>
+                                    <textarea class="form-control" id="address" name="address" rows="3" 
+                                              placeholder="Enter complete address with sector/area, city, state" required></textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="aadhaarNumber" class="form-label">
+                                        <i class="fas fa-id-card me-2"></i>Aadhaar Card Number <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="aadhaarNumber" name="aadhaarNumber" 
+                                           placeholder="XXXX-XXXX-XXXX" maxlength="14" pattern="[0-9]{4}-[0-9]{4}-[0-9]{4}" required>
+                                    <small class="form-text text-muted">
+                                        <i class="fas fa-shield-alt me-1"></i>Enter 12-digit Aadhaar number (XXXX-XXXX-XXXX format)
+                                    </small>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">
+                                        <i class="fas fa-phone me-2"></i>Phone Number <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" 
+                                           placeholder="+91-XXXXXXXXXX" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">
+                                        <i class="fas fa-envelope me-2"></i>Email Address
+                                    </label>
+                                    <input type="email" class="form-control" id="email" name="email" 
+                                           placeholder="your.email@example.com">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="familySize" class="form-label">
+                                        <i class="fas fa-users me-2"></i>Family Size <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-select" id="familySize" name="familySize" required>
+                                        <option value="">Select family size</option>
+                                        <option value="1">1 member</option>
+                                        <option value="2">2 members</option>
+                                        <option value="3">3 members</option>
+                                        <option value="4">4 members</option>
+                                        <option value="5">5 members</option>
+                                        <option value="6">6 members</option>
+                                        <option value="7">7+ members</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="wasteType" class="form-label">
+                                        <i class="fas fa-trash me-2"></i>Primary Waste Type
+                                    </label>
+                                    <select class="form-select" id="wasteType" name="wasteType">
+                                        <option value="">Select primary waste type</option>
+                                        <option value="organic">Mostly Organic</option>
+                                        <option value="recyclable">Mostly Recyclable</option>
+                                        <option value="mixed">Mixed Waste</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                        <label class="form-check-label" for="agreeTerms">
+                                            I agree to follow waste segregation guidelines as per 
+                                            <strong>Swachh Bharat Mission Urban 2.0</strong> and allow monitoring of waste compliance
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-success btn-lg w-100">
+                                        <i class="fas fa-user-check me-2"></i>
+                        Register as Citizen
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Information Card -->
+                <div class="card mt-4 border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Important Information
+                        </h5>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                You will receive a unique Household ID after registration
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Aadhaar-based verification ensures authentic registration
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Waste collectors will monitor your segregation compliance
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                You'll get feedback to improve your waste management
+                            </li>
+                            <li class="mb-0">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Participate in making India cleaner and greener
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-3 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="fas fa-leaf me-1"></i>
+                Waste Segregation Monitoring System &copy; 2024 | 
+                Built for Swachh Bharat Mission Urban 2.0
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+        // Add Aadhaar number formatting as user types
+        document.addEventListener('DOMContentLoaded', function() {
+            const aadhaarInput = document.getElementById('aadhaarNumber');
+            
+            if (aadhaarInput) {
+                aadhaarInput.addEventListener('input', function() {
+                    formatAadhaarInput(this);
+                });
+                
+                // Add visual feedback for Aadhaar validation
+                aadhaarInput.addEventListener('blur', function() {
+                    const value = this.value;
+                    if (value && !validateAadhaar(value)) {
+                        this.classList.add('is-invalid');
+                        
+                        // Remove existing feedback
+                        const existingFeedback = this.parentNode.querySelector('.invalid-feedback');
+                        if (existingFeedback) {
+                            existingFeedback.remove();
+                        }
+                        
+                        // Add invalid feedback
+                        const feedback = document.createElement('div');
+                        feedback.className = 'invalid-feedback';
+                        feedback.innerHTML = '<i class="fas fa-times-circle me-1"></i>Please enter a valid 12-digit Aadhaar number';
+                        this.parentNode.appendChild(feedback);
+                    } else {
+                        this.classList.remove('is-invalid');
+                        this.classList.add('is-valid');
+                        
+                        // Remove invalid feedback
+                        const existingFeedback = this.parentNode.querySelector('.invalid-feedback');
+                        if (existingFeedback) {
+                            existingFeedback.remove();
+                        }
+                        
+                        // Add valid feedback
+                        if (value) {
+                            const existingValidFeedback = this.parentNode.querySelector('.valid-feedback');
+                            if (!existingValidFeedback) {
+                                const feedback = document.createElement('div');
+                                feedback.className = 'valid-feedback';
+                                feedback.innerHTML = '<i class="fas fa-check-circle me-1"></i>Valid Aadhaar number';
+                                this.parentNode.appendChild(feedback);
+                            }
+                        }
+                    }
+                });
+                
+                // Clear validation on focus
+                aadhaarInput.addEventListener('focus', function() {
+                    this.classList.remove('is-invalid', 'is-valid');
+                    const feedback = this.parentNode.querySelector('.invalid-feedback, .valid-feedback');
+                    if (feedback) {
+                        feedback.remove();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

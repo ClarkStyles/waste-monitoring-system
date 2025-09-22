@@ -42,7 +42,7 @@ function initializePage() {
 
 function getCurrentPage() {
     const path = window.location.pathname;
-    if (path.includes('register.html')) return 'register';
+    if (path.includes('household_register.html')) return 'register';
     if (path.includes('collector.html')) return 'collector';
     if (path.includes('reports.html')) return 'reports';
     return 'dashboard';

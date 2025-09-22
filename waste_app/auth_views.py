@@ -1,27 +1,31 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
+from django.conf import settings
 import json
+import os
 
 from .auth_utils import authenticate_user, register_user, logout_user
 
 def login_view(request):
-    """Handle user login"""
+    """Handle user login using static_login.html"""
     if request.method == 'POST':
         email = request.POST.get('email')
         password = request.POST.get('password')
+        role = request.POST.get('role', 'citizen')
         
         if not email or not password:
             messages.error(request, 'Please provide both email and password.')
-            return render(request, 'auth/login.html')
+            # Return to static login page with error
+            return render(request, 'auth/static_login.html')
         
         auth_data, error = authenticate_user(email, password)
         
         if error:
             messages.error(request, f'Login failed: {error}')
-            return render(request, 'auth/login.html')
+            return render(request, 'auth/static_login.html')
         
         if auth_data:
             # Store user data in session
@@ -30,23 +34,100 @@ def login_view(request):
             
             messages.success(request, 'Successfully logged in!')
             
-            # Redirect based on user role
+            # Redirect based on role from form or user metadata
             user_metadata = auth_data['user'].user_metadata if hasattr(auth_data['user'], 'user_metadata') else {}
-            role = user_metadata.get('role', 'citizen')
+            user_role = role or user_metadata.get('role', 'citizen')
             
-            if role == 'collector':
+            if user_role == 'collector':
                 return redirect('collector_dashboard')
-            elif role == 'admin':
+            elif user_role == 'admin':
                 return redirect('admin_dashboard')
             else:
                 return redirect('citizen_dashboard')
         
         messages.error(request, 'Login failed. Please check your credentials.')
     
-    return render(request, 'auth/login.html')
+    # Serve the static login page
+    return render(request, 'auth/static_login.html')
 
 def register_view(request):
-    """Handle user registration"""
+    """Redirect to login page (which now serves static_login.html)"""
+    return redirect('login')
+
+def register_select_view(request):
+    """Serve the register selection page"""
+    # Get the path to register_select.html in the project root
+    register_select_path = os.path.join(settings.BASE_DIR, 'register_select.html')
+    
+    try:
+        with open(register_select_path, 'r', encoding='utf-8') as file:
+            html_content = file.read()
+        
+        # Fix the static file URLs to work with Django
+        html_content = html_content.replace('href="static/css/style.css"', f'href="{settings.STATIC_URL}css/style.css"')
+        # Fix the back to login link
+        html_content = html_content.replace('href="static_login.html"', f'href="/register/"')
+        
+        return HttpResponse(html_content, content_type='text/html')
+    except FileNotFoundError:
+        return HttpResponse(f'<h1>Error: register_select.html not found at {register_select_path}</h1>', status=404)
+
+def admin_register_view(request):
+    """Serve the admin registration page"""
+    admin_register_path = os.path.join(settings.BASE_DIR, 'admin_register.html')
+    
+    try:
+        with open(admin_register_path, 'r', encoding='utf-8') as file:
+            html_content = file.read()
+        
+        # Fix the static file URLs to work with Django
+        html_content = html_content.replace('href="static/css/style.css"', f'href="{settings.STATIC_URL}css/style.css"')
+        html_content = html_content.replace('src="js/app.js"', f'src="{settings.STATIC_URL}js/app.js"')
+        # Fix the login link to point to the correct Django URL
+        html_content = html_content.replace('href="static_login.html"', 'href="/register/"')
+        
+        return HttpResponse(html_content, content_type='text/html')
+    except FileNotFoundError:
+        return HttpResponse(f'<h1>Error: admin_register.html not found at {admin_register_path}</h1>', status=404)
+
+def collector_register_view(request):
+    """Serve the collector registration page"""
+    collector_register_path = os.path.join(settings.BASE_DIR, 'collector_register.html')
+    
+    try:
+        with open(collector_register_path, 'r', encoding='utf-8') as file:
+            html_content = file.read()
+        
+        # Fix the static file URLs to work with Django
+        html_content = html_content.replace('href="static/css/style.css"', f'href="{settings.STATIC_URL}css/style.css"')
+        html_content = html_content.replace('src="js/app.js"', f'src="{settings.STATIC_URL}js/app.js"')
+        # Fix the login link to point to the correct Django URL
+        html_content = html_content.replace('href="static_login.html"', 'href="/register/"')
+        
+        return HttpResponse(html_content, content_type='text/html')
+    except FileNotFoundError:
+        return HttpResponse(f'<h1>Error: collector_register.html not found at {collector_register_path}</h1>', status=404)
+
+def household_register_view(request):
+    """Serve the household registration page"""
+    household_register_path = os.path.join(settings.BASE_DIR, 'household_register.html')
+    
+    try:
+        with open(household_register_path, 'r', encoding='utf-8') as file:
+            html_content = file.read()
+        
+        # Fix the static file URLs to work with Django
+        html_content = html_content.replace('href="css/style.css"', f'href="{settings.STATIC_URL}css/style.css"')
+        html_content = html_content.replace('src="js/app.js"', f'src="{settings.STATIC_URL}js/app.js"')
+        # Fix the login link to point to the correct Django URL
+        html_content = html_content.replace('href="/register/"', 'href="/register/"')
+        
+        return HttpResponse(html_content, content_type='text/html')
+    except FileNotFoundError:
+        return HttpResponse(f'<h1>Error: household_register.html not found at {household_register_path}</h1>', status=404)
+
+def register_process_view(request):
+    """Handle user registration processing"""
     if request.method == 'POST':
         email = request.POST.get('email')
         password = request.POST.get('password')
@@ -60,15 +141,15 @@ def register_view(request):
         # Validation
         if not email or not password:
             messages.error(request, 'Please provide both email and password.')
-            return render(request, 'auth/register.html')
+            return render(request, 'auth/household_register.html')
         
         if password != confirm_password:
             messages.error(request, 'Passwords do not match.')
-            return render(request, 'auth/register.html')
+            return render(request, 'auth/household_register.html')
         
         if len(password) < 8:
             messages.error(request, 'Password must be at least 8 characters long.')
-            return render(request, 'auth/register.html')
+            return render(request, 'auth/household_register.html')
         
         # Prepare metadata
         metadata = {
@@ -83,7 +164,7 @@ def register_view(request):
         
         if error:
             messages.error(request, f'Registration failed: {error}')
-            return render(request, 'auth/register.html')
+            return render(request, 'auth/household_register.html')
         
         if response:
             messages.success(request, 'Registration successful! Please check your email to confirm your account.')
@@ -91,7 +172,7 @@ def register_view(request):
         
         messages.error(request, 'Registration failed. Please try again.')
     
-    return render(request, 'auth/register.html')
+    return render(request, 'auth/household_register.html')
 
 def logout_view(request):
     """Handle user logout"""

@@ -328,13 +328,13 @@
                 // Redirect to appropriate registration page
                 switch(role) {
                     case 'admin':
-                        window.location.href = 'admin_register.html';
+                        window.location.href = '/register/admin/';
                         break;
                     case 'collector':
-                        window.location.href = 'collector_register.html';
+                        window.location.href = '/register/collector/';
                         break;
                     case 'citizen':
-                        window.location.href = 'register.html'; // Your existing citizen registration
+                        window.location.href = '/register/household/';
                         break;
                 }
             }, 150);

@@ -6,6 +6,11 @@ urlpatterns = [
     # Authentication URLs
     path('login/', auth_views.login_view, name='login'),
     path('register/', auth_views.register_view, name='register'),
+    path('register/select/', auth_views.register_select_view, name='register_select'),
+    path('register/admin/', auth_views.admin_register_view, name='admin_register'),
+    path('register/collector/', auth_views.collector_register_view, name='collector_register'),
+    path('register/household/', auth_views.household_register_view, name='household_register'),
+    path('register/process/', auth_views.register_process_view, name='register_process'),
     path('logout/', auth_views.logout_view, name='logout'),
     
     # AJAX authentication endpoints
