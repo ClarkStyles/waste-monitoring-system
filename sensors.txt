@@ -1,0 +1,16 @@
+sensors used - 
+    Capacitive moisture sensor (to check the moisture value that should differentiate between dry & wet waste) 
+    IR sensor(Specialised IRs can be used to differentiate bw organic waste, plastics, paper, and even textiles)
+    Gas sensor(monitor harmful gases like methane, hydrogen sulfide in waste treatment plants and landfills to prevent fires, explosions, and health risks)
+    Metal detector(to detect the presence of metal in waste)
+OpenCV model -
+    A computer vision model trained to identify the type of waste to give a generalised idea
+    Object detection model - YOLOv8 (You Only Look Once v8)
+ML model -
+    Data from the sensors and openCV are fed into the ML algorithm and it justifies how correctly the waste is segregated or if any human intervention is required
+    It gives a range, suppose (0,3] , (3,6] , (6,10] on how good the household has segregated the waste
+    (0,3] meaning the waste doesn't belong to that container
+    (3,6] meaning the waste does belong but is mixed with wastes that doesn't belong to the container (The percentage of waste that belongs is higher)
+    (6,10] meaning the waste is well segregated and can go further processing
+A servo mechanism -
+    To separate the waste if the ML system gives a reading in the range of suppose (0,3] and separate the waste in it's respective container
