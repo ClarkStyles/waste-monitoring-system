@@ -17,16 +17,22 @@ class SupabaseAuthMiddleware:
         supabase_token = request.session.get('supabase_token')
         
         if supabase_user and supabase_token:
-            # Verify token is still valid
-            user_response = supabase_client.get_user(supabase_token)
-            if 'error' not in user_response:
+            # Check if it's a test user
+            if supabase_token.startswith('test-token-') and supabase_user.get('id', '').startswith('test-'):
                 request.user_id = supabase_user.get('id')
                 request.user_email = supabase_user.get('email')
                 request.is_authenticated = True
             else:
-                # Token expired or invalid, clear session
-                request.session.flush()
-                request.is_authenticated = False
+                # Verify token is still valid for real Supabase users
+                user_response = supabase_client.get_user(supabase_token)
+                if 'error' not in user_response:
+                    request.user_id = supabase_user.get('id')
+                    request.user_email = supabase_user.get('email')
+                    request.is_authenticated = True
+                else:
+                    # Token expired or invalid, clear session
+                    request.session.flush()
+                    request.is_authenticated = False
         else:
             request.is_authenticated = False
         
@@ -63,7 +69,36 @@ def role_required(required_role):
     return decorator
 
 def authenticate_user(email, password):
-    """Authenticate user with Supabase"""
+    """Authenticate user with Supabase or test credentials"""
+    
+    # Test credentials for development
+    test_users = {
+        'admin@login.com': {'password': 'Admin@2025', 'role': 'admin', 'id': 'test-admin-001'},
+        'collector@login.com': {'password': 'Collector@2025', 'role': 'collector', 'id': 'test-collector-001'},
+        'citizen@login.com': {'password': 'Citizen@2025', 'role': 'citizen', 'id': 'test-citizen-001'},
+    }
+    
+    if email in test_users and password == test_users[email]['password']:
+        # Create a mock user object for testing
+        class MockUser:
+            def __init__(self, email, role, user_id):
+                self.id = user_id
+                self.email = email
+                self.user_metadata = {'role': role}
+        
+        class MockSession:
+            def __init__(self, token):
+                self.access_token = token
+        
+        user_data = test_users[email]
+        token = f"test-token-{user_data['id']}"
+        
+        return {
+            'user': MockUser(email, user_data['role'], user_data['id']),
+            'session': MockSession(token),
+            'access_token': token
+        }, None
+    
     try:
         response = supabase_client.authenticate_user(email, password)
         
